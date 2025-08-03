@@ -7,6 +7,9 @@ import shutil
 from scripts.preprocess import load_and_preprocess
 from scripts.train_regression import run_regression_models
 from scripts.train_classification import run_classification_models
+from scripts.train_clustering import run_clustering 
+import numpy as np
+
 
 def main():
     # Download from Kaggle
@@ -39,6 +42,11 @@ def main():
     
     print("\n🔁 Running classification models...")
     run_classification_models(X_train, X_test, y_train, y_test)
+    
+    # Run clustering on full dataset
+    print("\n🔁 Running clustering analysis...")
+    X_full = np.vstack([X_train, X_test])
+    run_clustering(X_full)  # or use full X if you prefer
 
 if __name__ == "__main__":
     main()

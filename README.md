@@ -1,69 +1,93 @@
-# 🧪 Assignment 4 – Regression vs Classification Model Comparison
+# 🧪 Assignment 5 – Classification vs Clustering Comparative Analysis
 
-This project explores both regression and classification models to predict prostate cancer risk levels using synthetic patient lifestyle and health data.
+This project extends the prostate cancer risk modeling pipeline to include **unsupervised learning** using clustering techniques and compares the results to **classification models**.
+
+---
 
 ## 🧠 Summary
 
-- Regression models underperformed due to the ordinal categorical nature of the target.
-- Classification, especially **XGBoost**, achieved the best results (Accuracy: 83.5%, F1: 81.5%).
-- Future improvements could include class balancing for rare classes like `"High"` risk.
+- Regression models were found unsuitable for ordinal targets.
+- Classification (Logistic, Decision Tree, XGBoost) performed strongly, with **XGBoost reaching 83.5% accuracy**.
+- KMeans clustering with PCA projection and Elbow Method identified weak natural clusters (Silhouette Score: 0.0988).
+
 ---
 
 ## ✅ Assignment Criteria Checklist
 
-| Section               | Points | Completed | Notes |
-|-----------------------|--------|-----------|-------|
-| Problem Definition     | 1      | ✅ Yes     | Clear target (`risk_level`) and dataset from Kaggle |
-| Linear Regression      | 2      | ✅ Yes     | Implemented with RMSE/R² output |
-| XGBoost (Regression)   | 2      | ✅ Yes     | Tuned with learning rate and max depth |
-| Decision Tree (Reg)    | 2      | ✅ Yes     | Implemented with max_depth=8 |
-| Performance Comparison | 2      | ✅ Yes     | Results saved + plotted (RMSE/R²) |
-| Documentation          | 1      | ✅ Yes     | `summary.md` created with recommendations |
-
-**Bonus:** Classification models also implemented for clearer performance comparison.
+| Section                  | Points | Completed | Notes |
+|--------------------------|--------|-----------|-------|
+| Dataset Preparation      | 1      | ✅ Yes     | Used Kaggle synthetic prostate dataset |
+| Classification Impl.     | 3      | ✅ Yes     | Logistic, Tree, and XGBoost with metrics |
+| Clustering Impl.         | 3      | ✅ Yes     | KMeans, Elbow Method, PCA, silhouette |
+| Comparative Analysis     | 2      | ✅ Yes     | Included metric tables + when-to-use |
+| Use Case Summary         | 1      | ✅ Yes     | Added guidelines for classification vs clustering |
 
 ---
 
 ## 📁 Project Structure
 
 ```
-assignment_4_regression_comparison/
+prostate_cancer_risk_cluster/
 ├── data/                           # Auto-downloaded prostate_cancer.csv
-├── scripts/                        # Preprocessing and training scripts
+├── scripts/                        # Preprocessing, training, clustering
 │   ├── preprocess.py
 │   ├── train_regression.py
 │   ├── train_classification.py
+│   └── run_clustering.py
 ├── outputs/                        # Results and plots
 │   ├── evaluation_metrics.csv
 │   ├── evaluation_metrics_classification.csv
+│   ├── cluster_assignments.csv
 │   └── plots/
-│       ├── model_performance.png
-│       └── classification_performance.png
+│       ├── elbow_method.png
+│       └── kmeans_clusters.png
 ├── report/
-│   └── summary.md                  # Final report write-up
-└── main.py                         # Runs preprocessing and both pipelines
+│   └── summary_assignment_5.md
+└── main.py                         # Runs end-to-end pipeline
 ```
 
 ---
 
-## 📈 Models Compared
-
-### 🔁 Regression
-- Linear Regression
-- Decision Tree Regressor
-- XGBoost Regressor
+## 🧪 Models and Clustering
 
 ### 🎯 Classification
 - Logistic Regression
 - Decision Tree Classifier
 - XGBoost Classifier
 
+> **Best Accuracy**: 83.5% (XGBoost), **F1 Score**: 81.5%
+
+### 🌀 Clustering
+- KMeans with Elbow Method
+- Silhouette Score: **0.0988**
+- PCA Projection: PC1 = 13.8%, PC2 = 10.1%
+
 ---
 
-## 📊 Key Metrics
+## 📊 Comparison Table
 
-- **Regression**: RMSE, R²
-- **Classification**: Accuracy, F1 Score, Classification Report
+| Method            | Technique            | Score Type        | Result         |
+|------------------|----------------------|-------------------|----------------|
+| Classification   | XGBoost Classifier   | Accuracy / F1     | 83.5% / 81.5%  |
+| Clustering       | KMeans (k=9)         | Silhouette Score  | 0.0988         |
+| PCA Explained Var| PC1 / PC2            |                   | 13.8% / 10.1%  |
+
+---
+
+## 🤔 When to Use Each
+
+| Scenario                       | Classification                     | Clustering                          |
+|--------------------------------|------------------------------------|-------------------------------------|
+| Labeled risk levels available  | ✅ Best suited                      | ❌ Not necessary                     |
+| Exploring unknown patterns     | ❌ Redundant                        | ✅ Useful for subgroup discovery     |
+| Building predictive models     | ✅ Logistic/XGBoost recommended     | ❌ Weak silhouette, avoid predictive use |
+
+---
+
+## 📈 Visuals
+
+- Elbow plot: `outputs/plots/elbow_method.png`
+- PCA projection: `outputs/plots/kmeans_clusters.png`
 
 ---
 
@@ -74,12 +98,12 @@ assignment_4_regression_comparison/
    pip install -r requirements.txt
    ```
 
-2. Run the pipeline:
+2. Run pipeline:
    ```bash
    python main.py
    ```
 
-3. Outputs will be saved in the `outputs/` folder.
+3. Outputs saved in the `outputs/` folder.
 
 ---
 
@@ -88,7 +112,5 @@ assignment_4_regression_comparison/
 Store your `kaggle.json` file in:
 
 ```
-f1_race_analysis/.kaggle/kaggle.json
+prostate_cancer_risk_cluster/.kaggle/kaggle.json
 ```
-
----
